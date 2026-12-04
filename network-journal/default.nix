@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl }:
+{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, zstd }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "network-journal";
@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl ];
+  buildInputs = [ openssl zstd ];
 
   postPatch = ''
     substituteInPlace src/processing/derivation.rs \
