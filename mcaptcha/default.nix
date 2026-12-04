@@ -12,6 +12,7 @@
 , rustPlatform
 , pkg-config
 , openssl
+, zstd
 }:
 let
   pname = "mCaptcha";
@@ -124,6 +125,7 @@ rustPlatform.buildRustPackage {
 
   buildInputs = [
     openssl
+    zstd
   ];
 
   # fake (but constant) data
