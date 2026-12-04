@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-{ lib, runCommand, rustPlatform, kanidm, llvmPackages, freeradius, openssl, talloc }:
+{ lib, runCommand, rustPlatform, kanidm, llvmPackages, pkg-config, aws-lc, freeradius, openssl, talloc }:
 let
   freeradiusExtraHeaders = runCommand "freeradius-extra-headers" { } ''
     mkdir -p $out/freeradius
@@ -19,9 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # kanidm requires compiling with clang and linking with lld
     llvmPackages.bintools
     llvmPackages.clang
+    pkg-config
   ];
 
   buildInputs = [
+    aws-lc
     freeradius
     openssl
     talloc
