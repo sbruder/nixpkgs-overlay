@@ -20,13 +20,13 @@ let
   jdk = jdk25_headless;
 
   pname = "komga";
-  version = "1.30.1";
+  version = "1.30.2";
 
   src = fetchFromGitHub {
     owner = "gotson";
     repo = pname;
     rev = version;
-    hash = "sha256-VsSF4wnFFFad+rLFm6jakB5p1YzLTjLSryt/hI2V7yQ=";
+    hash = "sha256-GfHMLWbVVzT0aUz9S1zyx1YjHOb6EMBz8lJOV8wpY3Y=";
     leaveDotGit = true;
     postFetch = ''
       set -euo pipefail
@@ -59,7 +59,7 @@ let
     npmDeps = fetchNpmDeps {
       inherit src;
       inherit (finalAttrs) sourceRoot;
-      hash = "sha256-gHlHtBbNQg4waR3T+VVUOKeD9ciexisp53oDltEto+Y=";
+      hash = "sha256-RUeqbrx3XusaMVzqLpbWNU/grWT8Wo5ZfSo2vsjvdXU=";
     };
 
     nativeBuildInputs = [
