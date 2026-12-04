@@ -18,13 +18,13 @@ let
   nodejs = nodejs_24;
 
   pname = "audiobookshelf";
-  version = "2.37.2";
+  version = "2.38.0";
 
   src = fetchFromGitHub {
     owner = "advplyr";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-GnXWG+8tb/clX6rpw4x1c5Usl28jKLEhuMFiAG+fCec=";
+    hash = "sha256-A7kJ2P0v/CplAZVt1O9BdEWLiZOTf8RKTrD7vMMSOaM=";
   };
 
   client = stdenv.mkDerivation (finalAttrs: {
@@ -36,7 +36,7 @@ let
     npmDeps = fetchNpmDeps {
       inherit src;
       inherit (finalAttrs) sourceRoot;
-      hash = "sha256-mQSppjp21z+xqLZekI/0qJ1gtLhX3L2CyC6e/l9COL4=";
+      hash = "sha256-mx2THzujOqlHtQhX4xYOguDiL7ld6oQMWyTOaYyvw6A=";
     };
 
     nativeBuildInputs = [
@@ -73,7 +73,7 @@ buildNpmPackage {
     typescript
   ];
 
-  npmDepsHash = "sha256-wF3PMYN+nymE6VktHtKcdLhSkeE4e04nGcRQJhYHG4c=";
+  npmDepsHash = "sha256-wM/l/CUcf7ajyHG623VpJlte68I/6Vhwbr4L90K+ORM=";
 
   npmInstallFlags = [ "--only=production" ];
   npmBuildScript = "build:server";
