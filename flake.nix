@@ -40,6 +40,7 @@
       checks = {
         pre-commit-check = nix-pre-commit-hooks.lib.${system}.run {
           src = ./.;
+          package = pkgs.pre-commit; # upstream defaults to vibe coded slop
           hooks = {
             nixpkgs-fmt.enable = true;
             reuse.enable = true;
