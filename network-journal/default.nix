@@ -2,32 +2,26 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, zstd }:
+{ lib, rustPlatform, fetchFromGitHub, pkg-config, aws-lc, openssl, zstd }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "network-journal";
-  version = "0.6.2";
+  version = "0.7.3";
 
   src = fetchFromGitHub {
     owner = "nerou42";
     repo = finalAttrs.pname;
     rev = "v${finalAttrs.version}";
-    hash = "sha256-iflw3om45zixnfUtDY6LsdtxbScTxVehARjdZDyDz8g=";
+    hash = "sha256-pbeiiJ7sRHRYp6S2SDHYFvMtLre/3zkauBLYtlA4ZQM=";
   };
 
-  cargoHash = "sha256-FDoMNXtjKnqzC41Gmj1JNyYR8vkJEAQyQMsenVV0y5Y=";
-
-  patches = [
-    ./0001-Print-JSON-data-on-single-line.patch
-    ./0002-Allow-passing-IMAP-password-as-file.patch
-    ./0003-Gracefully-handle-DMARC-parsing-error.patch
-  ];
+  cargoHash = "sha256-6MXU/rt9u/pYiDINtVpOckF49vFL6A3g4hY8ESjWOtI=";
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl zstd ];
+  buildInputs = [ aws-lc openssl zstd ];
 
   postPatch = ''
-    substituteInPlace src/processing/derivation.rs \
+    substituteInPlace src/main.rs \
       --replace-fail "/usr/share/network-journal/regexes.yaml" "$out/share/network-journal/regexes.yaml"
   '';
 
