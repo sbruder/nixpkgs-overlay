@@ -18,13 +18,13 @@ let
     install -Dm 444 ${lib.escapeShellArg model'} "$out/shape_predictor_68_face_landmarks.dat"
   '';
 in
-buildPythonPackage rec {
-  pname = "face_morpher";
+buildPythonPackage (finalAttrs: {
+  pname = "facemorpher";
   version = "unstable-2019-06-30";
 
   src = fetchFromGitHub {
     owner = "alyssaq";
-    repo = pname;
+    repo = finalAttrs.pname;
     rev = "7a30611cd9d33469e843cec9cfa23ccf819386a8";
     sha256 = "09ahar661r5046gr3qsv2z22x50jz1bv116ci55fsvcjzv64rygw";
   };
@@ -41,7 +41,7 @@ buildPythonPackage rec {
     scipy
   ];
 
-  makeWrapperArgs = [ "--set DLIB_DATA_DIR ${lib.escapeShellArg modelDir}" ];
+  makeWrapperArgs = [ "--set" "DLIB_DATA_DIR" "${lib.escapeShellArg modelDir}" ];
 
   doCheck = false;
 
@@ -51,5 +51,6 @@ buildPythonPackage rec {
     license = licenses.mit;
     maintainers = with maintainers; [ sbruder ];
     platforms = platforms.linux;
+    mainProgram = finalAttrs.pname;
   };
-}
+})
