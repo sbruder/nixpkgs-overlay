@@ -16,10 +16,10 @@ steps:
     commands:
       - nix run .#check-all-packages >> out_paths
 
-  - name: check 26.05
+  - name: check 26.11
     image: bash
     commands:
-      - nix run .#check-all-packages -- --override-input nixpkgs github:nixos/nixpkgs/nixos-26.05 >> out_paths
+      - nix run .#check-all-packages -- --override-input nixpkgs github:nixos/nixpkgs/nixos-26.11 >> out_paths
     failure: ignore
 
   - name: check unstable
