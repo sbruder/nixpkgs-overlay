@@ -14,6 +14,8 @@
 , makeWrapper
 , jdk25_headless
 , zip
+, libheif
+, libjxl
 , libwebp
 }:
 let
@@ -149,7 +151,7 @@ stdenv.mkDerivation {
     install -Dm444 komga/build/libs/${pname}-${version}.jar $out/share/${pname}/${pname}-${version}.jar
     makeWrapper ${jdk}/bin/java $out/bin/${pname} \
       --add-flags "-jar $out/share/${pname}/${pname}-${version}.jar" \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libwebp ]}
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libheif libjxl libwebp ]}
 
     runHook postInstall
   '';
