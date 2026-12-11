@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
 
   src = fetchFromGitHub {
     owner = "alyssaq";
-    repo = finalAttrs.pname;
+    repo = "face_morpher";
     rev = "7a30611cd9d33469e843cec9cfa23ccf819386a8";
     sha256 = "09ahar661r5046gr3qsv2z22x50jz1bv116ci55fsvcjzv64rygw";
   };
