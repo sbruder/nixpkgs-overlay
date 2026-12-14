@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "network-journal";
-  version = "0.7.3";
+  version = "0.7.4";
 
   src = fetchFromGitHub {
     owner = "nerou42";
     repo = finalAttrs.pname;
     rev = "v${finalAttrs.version}";
-    hash = "sha256-pbeiiJ7sRHRYp6S2SDHYFvMtLre/3zkauBLYtlA4ZQM=";
+    hash = "sha256-V2qoM4AK7sYHGdniU7R05vSusa4R0esjc/FwsWYDs/c=";
   };
 
-  cargoHash = "sha256-6MXU/rt9u/pYiDINtVpOckF49vFL6A3g4hY8ESjWOtI=";
+  cargoHash = "sha256-REiCli6+Pj2i7y6cOaIfXlrnQOWKrlYwRKGFAAO7vZU=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ aws-lc openssl zstd ];
