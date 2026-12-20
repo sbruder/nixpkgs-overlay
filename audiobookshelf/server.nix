@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Simon Bruder <simon@sbruder.de>
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+{ lib
+, buildNpmPackage
+, fetchFromGitHub
+, nodejs_24
+, typescript
+, ffmpeg
+, nunicode
+}:
+
+buildNpmPackage (finalAttrs: {
+  pname = "audiobookshelf";
+  version = "3.0.0";
+
+  nodejs = nodejs_24;
+
+  src = fetchFromGitHub {
+    owner = "advplyr";
+    repo = finalAttrs.pname;
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-bRQns+79WG+PelWxA3wsxaBkzHfUoLa04WtnzGFH3RI=";
+  };
+
+  postPatch = ''
+    # Ensure compatibility with recent typescript versions (see https://github.com/microsoft/TypeScript/issues/62200)
+    substituteInPlace tsconfig.server.json \
+      --replace-fail '"module": "commonjs"' '"module": "nodenext"' \
+      --replace-fail '"moduleResolution": "node"' '"moduleResolution": "nodenext"'
+  '';
+
+  nativeBuildInputs = [
+    typescript
+  ];
+
+  npmDepsHash = "sha256-QcZjB38/Ok4SnCn6zU0IPmdtfkNeJAt0sMFwX7p27rQ=";
+
+  npmInstallFlags = [ "--only=production" ];
+  npmBuildScript = "build:server";
+
+  makeWrapperArgs = lib.mapAttrsToList (k: v: "--set ${k} ${lib.escapeShellArg v}") {
+    NODE_ENV = "production";
+    SOURCE = "sbruder-nixpkgs-overlay";
+    SKIP_BINARIES_CHECK = "1";
+    FFMPEG_PATH = "${ffmpeg}/bin/ffmpeg";
+    FFPROBE_PATH = "${ffmpeg}/bin/ffprobe";
+    NUSQLITE3_PATH = "${nunicode.sqlite}/lib/libnusqlite3.so";
+  };
+
+  meta = {
+    description = "Self-hosted audiobook and podcast server";
+    homepage = "https://audiobookshelf.org/";
+    license = lib.licenses.gpl3Only;
+    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ sbruder ];
+    mainProgram = finalAttrs.pname;
+    sourceProvenance = lib.sourceTypes.fromSource;
+  };
+})
