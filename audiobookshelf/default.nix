@@ -24,5 +24,5 @@ runCommand "audiobookshelf-wrapped-${server.version}"
 
     makeWrapper ${server}/bin/audiobookshelf $out/bin/audiobookshelf \
       --set REACT_CLIENT_PATH ${lib.escapeShellArg client} \
-      --set ROUTER_BASE_PATH ${lib.escapeShellArg routerBasePath}
+      --set ROUTER_BASE_PATH ${lib.escapeShellArg client.basePath}
   ''
