@@ -18,6 +18,11 @@ in
         default = true;
         description = "Whether the systemd service runs with DynamicUser=yes. Otherwise, a user/group audiobookshelf will be created.";
       };
+      libraryDirectories = lib.mkOption {
+        type = lib.types.listOf lib.types.path;
+        default = [ ];
+        description = "List of directories that should be made available to audiobookshelf.";
+      };
       environment = lib.mkOption {
         type = lib.types.submodule {
           freeformType = lib.types.attrsOf lib.types.str;
@@ -51,8 +56,23 @@ in
         DynamicUser = cfg.dynamicUser;
         User = "audiobookshelf";
         Group = "audiobookshelf";
+        CacheDirectory = "audiobookshelf";
+        RuntimeDirectory = "audiobookshelf";
         StateDirectory = "audiobookshelf";
+
         WorkingDirectory = "%S/audiobookshelf";
+        RootDirectory = "%t/audiobookshelf";
+
+        # next.js does not support setting a cache path outside of the distribution bundle (which is read-only)
+        BindReadOnlyPaths = [
+          "/etc/resolv.conf"
+          "/etc/ssl"
+          "/etc/static"
+          builtins.storeDir
+        ];
+        BindPaths = [
+          "%C/audiobookshelf:${cfg.package.client}/.next/cache"
+        ] ++ cfg.libraryDirectories;
 
         CapabilityBoundingSet = null;
         DeviceAllow = null;

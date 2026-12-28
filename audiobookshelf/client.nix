@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     prepatched = basePath: runCommand "${finalAttrs.pname}-prepatched-${finalAttrs.version}" { nativeBuildInputs = [ nodejs ]; inherit (finalAttrs) pname version meta; passthru = { inherit basePath; }; } ''
       cp --no-preserve=mode -r ${finalAttrs.finalPackage} $out
       node -e "import { rewriteBuildBasePath } from '$out/scripts/rewriteBuildBasePath.mjs'; if (!rewriteBuildBasePath('$out/.next', '${basePath}')) throw new Error('Base path could not be applied')"
+      # required for bind mount in systemd unit (target directory must exist as it is read-only)
+      mkdir $out/.next/cache
     '';
   };
 

@@ -13,6 +13,10 @@ runCommand "audiobookshelf-wrapped-${server.version}"
     makeWrapper
   ];
 
+  passthru = {
+    inherit server client;
+  };
+
   inherit (server) meta;
 }
   ''
